@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+/>
+
+    <title>DeepWork - Focus & Productivity</title>
+
+    <body>
+    <div class="app-container" id="appContainer">
+        <div class="app-header">
+            <h1>🌟 DeepWork</h1>
+            <div class="dark-mode-toggle" id="darkModeToggle">
+                <span class="toggle-icon" id="toggleIcon">🌙</span>
+                <span id="modeText">Dark Mode</span>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="sidebar">
+                <div class="sidebar-item" data-section="timer"><i class="fa-solid fa-hourglass-half"></i> Focus Timer</div>
+                <div class="sidebar-item" data-section="todo"><i class="fa-solid fa-list-check"></i> To-Do List</div>
+                <div class="sidebar-item" data-section="progress"><i class="fa-solid fa-bolt"></i> Progress Tracker</div>
+                <div class="sidebar-item" data-section="ai"><i class="fa-solid fa-robot"></i> AI Buddy</div>
+                <div class="sidebar-item" data-section="planner"><i class="fa-regular fa-calendar-days"></i> Study Planner</div>
+                <div class="sidebar-item" data-section="garden">🌻 Flower Garden</div>
+            </div> 
+
+
+            <div class="content-area">
+                <!-- Focus Timer Section -->
+                <div class="section active" id="timer">
+                    <h2>Focus Timer (Pomodoro)</h2>
+                    
+                    <div class="todo-input" style="justify-content: center; margin-bottom: 20px;">
+                        <input type="number" id="customMinutes" placeholder="Minutes" min="1" max="120" style="max-width: 150px;">
+                        <button class="btn" id="setCustomTimer">Set Custom Timer</button>
+                    </div>
+
+                    <div class="timer-modes">
+                        <button class="mode-btn active" data-mode="focus">Focus (25min)</button>
+                        <button class="mode-btn" data-mode="short">Short Break (5min)</button>
+                        <button class="mode-btn" data-mode="long">Long Break (15min)</button>
+                    </div>
+                    <div class="timer-display" id="timerDisplay">25:00</div>
+                    <div class="timer-controls">
+                        <button class="timer-btn" id="startBtn">Start</button>
+                        <button class="timer-btn" id="pauseBtn">Pause</button>
+                        <button class="timer-btn" id="resetBtn">Reset</button>
+                    </div>
+                </div>
+
+                <!-- To-Do List Section -->
+                <div class="section" id="todo">
+                    <h2>To-Do List</h2>
+                    
+                    <div class="todo-stats">
+                        <div class="stat-card">
+                            <h3 id="totalTasks">0</h3>
+                            <p>Total Tasks</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3 id="completedTasks">0</h3>
+                            <p>Completed</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3 id="pendingTasks">0</h3>
+                            <p>Pending</p>
+                        </div>
+                    </div>
+
+                    <div class="todo-header">
+                        <div class="todo-filters">
+                            <button class="filter-btn active" data-filter="all">All</button>
+                            <button class="filter-btn" data-filter="active">Active</button>
+                            <button class="filter-btn" data-filter="completed">Completed</button>
+                        </div>
+                    </div>
+
+                    <div class="todo-input">
+                        <input type="text" id="todoInput" placeholder="Add a new task...">
+                        <select id="todoPriority">
+                            <option value="low">Low Priority</option>
+                            <option value="medium" selected>Medium Priority</option>
+                            <option value="high">High Priority</option>
+                        </select>
+                        <button class="btn" id="addTodoBtn">Add Task</button>
+                    </div>
+                    <ul class="todo-list" id="todoList"></ul>
+                </div>
+
+                <!-- Progress Tracker Section -->
+                <div class="section" id="progress">
+                    <h2>Progress Tracker</h2>
+                    <div class="progress-card">
+                        <h3>Daily Focus Sessions</h3>
+                        <p id="sessionsCount">0 sessions completed today</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="sessionsProgress" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="progress-card">
+                        <h3>Tasks Completed</h3>
+                        <p id="tasksCount">0 tasks completed</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="tasksProgress" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="progress-card">
+                        <h3>Study Streak</h3>
+                        <p id="streakCount">0 days streak 🔥</p>
+                    </div>
+                </div>
+
+                <!-- AI Buddy Section -->
+                <div class="section" id="ai">
+                    <h2>AI Buddy</h2>
+                    <div class="chat-container" id="chatContainer">
+                        <div class="chat-message ai">
+                            Hi! I'm your AI study buddy. I'm here to help you stay motivated and answer your questions. How can I help you today?
+                        </div>
+                    </div>
+                    <div class="todo-input">
+                        <input type="text" id="chatInput" placeholder="Ask me anything...">
+                        <button class="btn" id="sendChatBtn">Send</button>
+                    </div>
+                </div>
+
+                <!-- Study Planner Section -->
+                <div class="section" id="planner">
+                    <h2>Study Planner</h2>
+                    <div class="calendar-container">
+                        <div class="calendar-header">
+                            <h3 id="currentMonth"></h3>
+                            <div class="calendar-nav">
+                                <button id="prevMonth">← Prev</button>
+                                <button id="todayBtn">Today</button>
+                                <button id="nextMonth">Next →</button>
+                            </div>
+                        </div>
+                        <div class="calendar-grid" id="calendarGrid"></div>
+                    </div>
+                    
+                    <div style="margin-top: 30px;">
+                        <h3 style="margin-bottom: 15px; color: #667eea;">Tasks by Date</h3>
+                        <div id="tasksList"></div>
+                    </div>
+                </div>
+
+                <!-- Flower Garden Section -->
+                <div class="section" id="garden">
+                    <h2>Flower Garden</h2>
+                    <p>Complete focus sessions to grow your garden! Each completed session plants a beautiful flower 🌸</p>
+                    <div class="garden-grid" id="gardenGrid"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Task Modal -->
+    <div class="task-modal" id="taskModal">
+        <div class="modal-content">
+            <h3 id="modalTitle">Add Task for <span id="modalDate"></span></h3>
+            <input type="text" class="modal-input" id="modalTaskInput" placeholder="Enter task...">
+            <div class="modal-buttons">
+                <button class="btn" id="cancelModal" style="background: #999;">Cancel</button>
+                <button class="btn" id="saveTask">Save</button>
+            </div>
+        </div>
+    </div>
+    <script src="first.js"></script>
+</body>
